@@ -7,6 +7,7 @@ import android.content.pm.*;
 import android.net.Uri;
 import android.os.*;
 import android.webkit.*;
+import android.webkit.CookieManager;
 import android.widget.*;
 import java.io.*;
 import java.net.*;
