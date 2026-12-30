@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+def num = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+android {
+    namespace 'com.hamsa.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.hamsa.app'
+        minSdk 26
+        targetSdk 35
+        versionCode num
+        versionName "1.${num}"
+        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: 'khirsalh126/hamsa-app'}\""
+        buildConfigField 'String', 'SERVER', "\"${System.getenv('SERVER_URL') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword System.getenv('KEY_PASSWORD')
+            keyAlias 'hamsa'
+            keyPassword System.getenv('KEY_PASSWORD')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
