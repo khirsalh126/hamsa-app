@@ -6,7 +6,7 @@ android {
     defaultConfig {
         applicationId 'com.hamsa.app'
         minSdk 26
-        targetSdk 35
+        targetSdk 34
         versionCode num
         versionName "1.${num}"
         buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: 'khirsalh126/hamsa-app'}\""
